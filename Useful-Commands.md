@@ -132,6 +132,29 @@ Here we can see that there is one device connected to adapters `3` and `4`, the 
   [30:30]        0x0 PM Secondary (PMS)
 ```
 
+## Dump path configuration space of an adapter
+
+Below we dump path configuration space of a host router PCIe downstream adapter.
+
+```
+# tbdump -r 0 -a 9 -p -vv 
+0x0010 0x800e180d 0b10000000 00001110 00011000 00001101 .... PATH_CS_0      
+  [00:06]        0xd Output HopID
+  [11:16]        0x3 Output Adapter
+  [17:23]        0x7 Path Credits Allocated
+  [31:31]        0x1 Valid
+0x0011 0x037ff301 0b00000011 01111111 11110011 00000001 .... PATH_CS_1      
+  [00:03]        0x1 Weight
+  [08:10]        0x3 Priority
+  [12:22]      0x7ff Counter ID
+  [23:23]        0x0 Counter Enable (CE)
+  [24:24]        0x1 Ingress Flow Control Flag (IFC)
+  [25:25]        0x1 Egress Flow Control Flag (EFC)
+  [26:26]        0x0 Ingress Shared Buffering Enable Flag (ISE)
+  [27:27]        0x0 Egress Shared Buffering Enable Flag (ESE)
+  [28:28]        0x0 Pending Packets (PP)
+```
+
 # Receiver Lane Margining
 
 ## Run lane margining on a host router downstream facing port
