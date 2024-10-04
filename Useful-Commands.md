@@ -16,7 +16,6 @@ Domain 0 Route 3: 005a:de40 Other World Computing Thunderbolt Hub
   UUID: d9178780-0055-a9a8-ffff-ffffffffffff
   Generation: USB4
   NVM version: 27.0
-
 ```
 
 ## List all devices, including other hosts and retimers
@@ -46,6 +45,34 @@ This one only works on software connection manager based systems.
 
 ```
 # tbauth -r 3 -D
+```
+
+## Dump status of DisplayPort tunnels
+
+There is a helper script that extracts the most useful information about DisplayPort tunnels.
+
+```
+# /usr/share/tbtools/scripts/tb-bandwidth.sh 
+[Thunderbolt/USB4 Info]:
+TBHost0:
+	Adapter:DP IN-5
+		Tunnel    : active
+		DPBWMode  : enabled
+		Group     : 0x1
+		Estimated : 34.50 Gb/s
+		Requested : 4.50 Gb/s
+		Allocated : 4.50 Gb/s
+		Link Rate : RBR(1.62 Gb/s)
+		Lane Count: 4
+	Adapter:DP IN-6
+		Tunnel    : inactive
+
+[Display Info]:
+	CONNECTOR:260:DP-2: connected
+		Resolution: 1920x1080
+		BPP       : 30
+		Frequency : 60Hz
+		Encoder   : [ENCODER:259:DDITC1/PHYTC1]
 ```
 
 ## Dump status of all adapters
