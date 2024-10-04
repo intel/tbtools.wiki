@@ -1,3 +1,5 @@
+# Devices
+
 ## List devices (routers) and their related information
 
 ```
@@ -29,3 +31,41 @@ Domain 0 Route 3 Adapter 1 Index 3: 8087:0d9c
 ```
 
 You can also use here `-v` to get verbose output, including NVM version of the retimers.
+
+# Tunneling
+
+## Enable PCIe tunnel
+
+```
+# tbauth -r 3
+```
+
+## Disable PCIe tunnel
+
+This one only works on software connection manager based systems.
+
+```
+# tbauth -r 3 -D
+```
+
+## Dump status of all adapters
+
+The following shows all router adapters, including protocol adapters and if they are enabled (e.g they are used for tunneling) their state.
+
+```
+# tbadapters -r 0
+ 1: Lane 0                        CLd       
+ 2: Lane 1                        CLd       
+ 3: Lane 0                        CL0s Rx   
+ 4: Lane 1                        CL0s Rx   
+ 5: DisplayPort IN                Enabled   
+ 6: DisplayPort IN                Disabled  
+ 7: Host Interface (upstream)     Unknown   
+ 8: PCIe Down                     Disabled  
+ 9: PCIe Down                     L1        
+10: Not implemented
+11: Not implemented
+12: USB 3 Down                    Disabled  
+13: USB 3 Down                    RxDetect  
+```
+Here we can see that there is one device connected to adapters `3` and `4`, the link is in CL0s low power state. There is also DisplayPort tunneled from DisplayPort IN adapter `5`, PCIe tunneled from PCIe downstream adapter `9` (the PCIe link is in L1 low power state), and USB 3.x is tunneled from USB 3.x downstream adapter `13` (the link is in RxDetect).
