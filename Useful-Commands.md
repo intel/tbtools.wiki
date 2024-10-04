@@ -99,6 +99,12 @@ Here we can see that there is one device connected to adapters `3` and `4`, the 
 
 # Registers
 
+## Dump USB4 version of a router
+```
+# tbget -r 0 ROUTER_CS_4.USB4\ Version
+0x20
+```
+
 ## Dump lane adapter capability for current link capabilities and status
 ```
 # tbdump -r 0 -a 3 -N 2 -vv LANE_ADP_CS_0
