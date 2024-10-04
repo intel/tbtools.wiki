@@ -96,3 +96,32 @@ The following shows all router adapters, including protocol adapters and if they
 13: USB 3 Down                    RxDetect  
 ```
 Here we can see that there is one device connected to adapters `3` and `4`, the link is in CL0s low power state. There is also DisplayPort tunneled from DisplayPort IN adapter `5`, PCIe tunneled from PCIe downstream adapter `9` (the PCIe link is in L1 low power state), and USB 3.x is tunneled from USB 3.x downstream adapter `13` (the link is in RxDetect).
+
+# Registers
+
+## Dump lane adapter capability for current link capabilities and status
+```
+# tbdump -r 0 -a 3 -N 2 -vv LANE_ADP_CS_0
+0x0036 0x1c3c013e 0b00011100 00111100 00000001 00111110 .... LANE_ADP_CS_0  
+  [00:07]       0x3e Next Capability Pointer
+  [08:15]        0x1 Capability ID
+  [16:19]        0xc Supported Link Speeds
+  [20:21]        0x3 Supported Link Widths (SLW)
+  [22:23]        0x0 Gen 4 Asymmetric Support (G4AS)
+  [26:26]        0x1 CL0s Support
+  [27:27]        0x1 CL1 Support
+  [28:28]        0x1 CL2 Support
+0x0037 0x10240c3c 0b00010000 00100100 00001100 00111100 .... LANE_ADP_CS_1  
+  [00:03]        0xc Target Link Speed → Router shall attempt Gen 3 speed
+  [04:05]        0x3 Target Link Width → Establish a Symmetric Link
+  [06:07]        0x0 Target Asymmetric Link → Establish Symmetric Link
+  [10:10]        0x1 CL0s Enable
+  [11:11]        0x1 CL1 Enable
+  [12:12]        0x0 CL2 Enable
+  [14:14]        0x0 Lane Disable (LD)
+  [15:15]        0x0 Lane Bonding (LB)
+  [16:19]        0x4 Current Link Speed → Gen 3
+  [20:25]        0x2 Negotiated Link Width → Symmetric Link (x2)
+  [26:29]        0x4 Adapter State → Receiver in CL0s
+  [30:30]        0x0 PM Secondary (PMS)
+```
