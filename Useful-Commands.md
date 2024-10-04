@@ -126,6 +126,60 @@ Here we can see that there is one device connected to adapters `3` and `4`, the 
   [30:30]        0x0 PM Secondary (PMS)
 ```
 
+# Receiver Lane Margining
+
+## Run lane margining on a host router downstream facing port
+
+```
+# tbmargin -r 0 -a 3
+Hardware margining         : No
+Software margining         : Yes
+Multi-lane margining       : Yes
+Time margining             : Yes
+Maximum voltage offset     : 148 mV
+Voltage margin steps       : 53
+Independent voltage margins: Yes (either)
+Destructive time margining : No
+Maximum time offset        : 0.45 UI
+Time margin steps          : 17
+
+Running software voltage margining
+Lane 0 margin errors : 0
+Lane 0 margin errors : 0
+
+Running software time margining
+Lane 0 margin errors : 0
+Lane 0 margin errors : 0
+```
+
+## Run receiver lane margining on a retimer Type-C connector facing port
+
+```
+# tbmargin -r 3 -a 1 -i 3
+Hardware margining         : Yes
+Software margining         : No
+Multi-lane margining       : No
+Time margining             : Yes
+Maximum voltage offset     : 200 mV
+Voltage margin steps       : 116
+Independent voltage margins: Yes (both)
+Destructive time margining : No
+Maximum time offset        : 0.5 UI
+Time margin steps          : 31
+
+Running hardware voltage margining
+Lane 0 low   margin : 144.83 mV
+Lane 0 high  margin : 155.17 mV
+Lane 1 low   margin : 158.62 mV
+Lane 1 high  margin : 162.07 mV
+
+Running hardware time margining
+Lane 0 left  margin :   0.42 UI 
+Lane 0 right margin :   0.35 UI 
+Lane 1 left  margin :   0.35 UI 
+Lane 1 right margin :   0.35 UI 
+```
+
 # Chrome
 
 ## Put the Chromebook USB Type-C port into USB4 mode
