@@ -125,3 +125,14 @@ Here we can see that there is one device connected to adapters `3` and `4`, the 
   [26:29]        0x4 Adapter State → Receiver in CL0s
   [30:30]        0x0 PM Secondary (PMS)
 ```
+
+# Chrome
+
+## Put the Chromebook USB Type-C port into USB4 mode
+
+On Chromebooks the PD (Power Delivery) controller is controlled through the kernel instead of firmware and by default the ports are in native USB mode so plugging in Thunderbolt/USB4 device only brings up USB 2 lines. The following command can be used to switch the mode to be USB4 so that the connected device works fully.
+
+```
+# tbpd -r 0 -a 1 -m usb4
+Domain 0 Route 0 Adapter 1: entered USB4
+```
