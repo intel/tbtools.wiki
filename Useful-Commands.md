@@ -47,6 +47,18 @@ This one only works on software connection manager based systems.
 # tbauth -r 3 -D
 ```
 
+You can figure out if de-authorization is supported by running following command
+
+```
+# tblist -Av
+Domain 0
+  Type: Domain
+  Security Level: User
+  Deauthorization: Yes
+  IOMMU DMA protection: Yes
+  ...
+```
+
 ## Dump status of DisplayPort tunnels
 
 There is a helper script that extracts the most useful information about DisplayPort tunnels.
