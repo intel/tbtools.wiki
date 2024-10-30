@@ -167,6 +167,25 @@ Below we dump path configuration space of a host router PCIe downstream adapter.
   [28:28]        0x0 Pending Packets (PP)
 ```
 
+# Tracing
+
+## Merge `dmesg` and `tbtrace` output
+
+Often it is useful to combine the kernel `dmesg` output with the `tbtrace` output to be able to follow more accurately what is being done by the kernel driver. For this purpose there is script that merges the logs. As an example following are run on the system under test:
+```
+# tbtrace disable
+# tbtrace dump -vv > trace.out
+# dmesg > dmesg.out
+```
+
+Then copy both `trace.out` and `dmesg.out` to the host system (or use them directly if it is the same as your system under test) and then merge the logs:
+```
+$ cd tbtools
+$ scripts/merge-logs.py dmesg.out trace.out > merged.out
+```
+
+You can then open `merged.out` in your favorite editor and inspect the combined logs.
+
 # Receiver Lane Margining
 
 ## Run lane margining on a host router downstream facing port
