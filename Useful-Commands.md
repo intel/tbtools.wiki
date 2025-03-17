@@ -235,6 +235,15 @@ $ scripts/merge-logs.py dmesg.out trace.out > merged.out
 
 You can then open `merged.out` in your favorite editor and inspect the combined logs.
 
+## Generate HTML trace output
+
+You can generate HTML output like:
+```
+# tbtrace dump -H -vv > trace.html
+```
+
+Then open `trace.html` in your browser.
+
 # Receiver Lane Margining
 
 ## Run lane margining on a host router downstream facing port
