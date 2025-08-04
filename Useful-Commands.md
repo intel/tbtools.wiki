@@ -82,6 +82,17 @@ This requires that the kernel supports exposing DROM through debugfs. If it does
 
 # Tunneling
 
+## Dump all tunnels in the domain
+```
+# tbtunnels -d 0
+Domain 0 Route 0 Adapter 5 ⇔  Domain 0 Route 303 Adapter 13: DisplayPort
+Domain 0 Route 0 Adapter 7 ⇔  Domain 0 Route 303 Adapter 5: DMA
+Domain 0 Route 0 Adapter 9 ⇔  Domain 0 Route 3 Adapter 9: PCIe
+Domain 0 Route 0 Adapter 13 ⇔  Domain 0 Route 3 Adapter 20: USB 3
+Domain 0 Route 3 Adapter 10 ⇔  Domain 0 Route 303 Adapter 9: PCIe
+Domain 0 Route 3 Adapter 21 ⇔  Domain 0 Route 303 Adapter 16: USB 3
+```
+
 ## Enable PCIe tunnel
 
 ```
